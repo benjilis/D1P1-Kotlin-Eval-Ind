@@ -37,7 +37,6 @@ class ChampionViewModel(): ViewModel(), KoinComponent {
             //!condition a revoir !
             //si resultat est nul
             result.let { champion ->
-
                 _state.update { it.copy(isLoading = false, champion = champion, error = null) }
             }
         }

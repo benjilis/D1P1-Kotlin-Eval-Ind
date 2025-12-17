@@ -23,8 +23,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            // Applique le thème global du projet
-            KotlinArchiectureTheme {
+            // Applique le thème global du projet et force le dark mode pour le test
+            KotlinArchiectureTheme(darkTheme = true) {
                 // On appelle le contenu principal qui gère la navigation
                 AppContent()
             }

@@ -41,6 +41,19 @@ fun ChampionScreen(navController: NavHostController) {
     //Pas super a revoir
     //val soundManager: SoundManager = koinInject()
     val context = LocalContext.current
+
+    // ========================================================================
+    // UTILISATION JUDICIEUSE DU CYCLE DE VIE (pour compétence)
+    // 1. LaunchedEffect(Unit) : Garantit que le chargement initial ne se lance
+    //    qu'une seule fois à l'entrée du composant
+    // 2. collectAsState() : Lie le cycle de vie de l'UI à celui des données du
+    //    ViewModel pour assuréer la mise à jour automatique
+    // 3. ViewModel : Utilisé ici pour maintenir l'état des données même lors
+    //    d'une rotation d'écran
+    // ========================================================================
+
+
+
     // Charge le champion automatiquement au lancement de l'écran
     LaunchedEffect(Unit) {
         viewModel.loadChampion()
