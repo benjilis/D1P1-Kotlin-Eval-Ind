@@ -1,21 +1,19 @@
-package com.example.kotlinarchiecture.di;
-
+package com.example.kotlinarchiecture.di
 
 
 import com.example.kotlinarchiecture.data.ktorClient
 import com.example.kotlinarchiecture.data.repositoryImpl.ChampionRepositoryImpl
-import com.example.kotlinarchiecture.data.repositoryImpl.QuizRepositoryImpl
 import com.example.kotlinarchiecture.domain.repository.ChampionRepository
-import com.example.kotlinarchiecture.domain.repository.QuizRepository
-import com.example.kotlinarchiecture.ui.screen.QuizViewModel
+import com.example.kotlinarchiecture.ui.components.SoundManager
 import io.ktor.client.HttpClient
-import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-
+/**
+ * Module de dépendances Koin .
+ * * Utilise [get] pour la résolution automatique des dépendances entre ces composants.
+ */
 val dataModule = module {
-    single<QuizRepository> { QuizRepositoryImpl() }
     single<ChampionRepository> { ChampionRepositoryImpl(get()) }
-    viewModel { QuizViewModel(get()) }
     single<HttpClient> { ktorClient() }
+    single { SoundManager(get()) }
 }

@@ -4,38 +4,55 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.kotlinarchiecture.ui.navigation.Destinations
+import com.example.kotlinarchiecture.ui.screen.AProposeScreen.ProposeScreen
 import com.example.kotlinarchiecture.ui.screen.ChampionScreen.ChampionScreen
-import com.example.kotlinarchiecture.ui.screen.QuizScreen
-import com.example.kotlinarchiecture.ui.screen.QuizViewModel
 import com.example.kotlinarchiecture.ui.theme.KotlinArchiectureTheme
-import org.koin.androidx.compose.koinViewModel
 
+/**
+ * Point d'entrée principal de l'application.
+ */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Permet d'afficher le contenu sous les barres du haut qui gene
+        enableEdgeToEdge()
 
         setContent {
-            AppContent()
+            // Applique le thème global du projet
+            KotlinArchiectureTheme {
+                // On appelle le contenu principal qui gère la navigation
+                AppContent()
+            }
         }
     }
 }
 
+/**
+ * Gestionnaire de navigation principal.
+ * C'est ici qu'on définit les routes et les écrans correspondants.
+ */
 @Composable
 fun AppContent() {
-    // Récupération du ViewModel via Koin
-    val viewModel: QuizViewModel = koinViewModel()
+    // Initialise la navigation
+    val navController = rememberNavController()
 
-    MaterialTheme {
+    // Le NavHost définit le 'catalogue' des écrans disponibles, 'quel écrans est navigable'
+    NavHost(
+        navController = navController,
+        startDestination = Destinations.ChampionScreen // Écran de départ
+    ) {
+        composable<Destinations.ChampionScreen> {
+            ChampionScreen(navController)
+        }
 
-        ChampionScreen()
 
+        composable<Destinations.ProposeScreen> {
+            ProposeScreen(navController)
+        }
     }
 }
